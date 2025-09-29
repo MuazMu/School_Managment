@@ -1,0 +1,6 @@
+{
+  "watch": ["src"],
+  "ext": "js,ts,json",
+  "ignore": ["dist", "node_modules"],
+  "exec": "node src/simple-server.js"
+}

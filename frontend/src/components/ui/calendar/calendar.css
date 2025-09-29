@@ -1,0 +1,276 @@
+/* Custom Calendar Styles */
+.calendar-container {
+  @apply bg-white rounded-lg shadow-sm border;
+}
+
+.custom-calendar {
+  @apply text-sm;
+}
+
+/* Toolbar Styling */
+.rbc-toolbar {
+  @apply flex justify-between items-center p-4 border-b bg-gray-50;
+}
+
+.rbc-toolbar button {
+  @apply px-3 py-1.5 text-sm font-medium rounded-md border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors duration-200;
+}
+
+.rbc-toolbar button.rbc-active {
+  @apply bg-blue-600 text-white border-blue-600 hover:bg-blue-700;
+}
+
+.rbc-toolbar .rbc-btn-group button:first-child {
+  @apply rounded-r-none;
+}
+
+.rbc-toolbar .rbc-btn-group button:last-child {
+  @apply rounded-l-none;
+}
+
+.rbc-toolbar .rbc-btn-group button:not(:first-child):not(:last-child) {
+  @apply rounded-none border-l-0 border-r-0;
+}
+
+.rbc-toolbar-label {
+  @apply text-lg font-semibold text-gray-900;
+}
+
+/* Header Styling */
+.rbc-header {
+  @apply py-3 px-2 text-sm font-semibold text-gray-700 bg-gray-50 border-b;
+}
+
+.rbc-header + .rbc-header {
+  @apply border-l;
+}
+
+/* Month View */
+.rbc-month-view {
+  @apply border-t-0;
+}
+
+.rbc-date-cell {
+  @apply text-right pr-2 pt-1;
+}
+
+.rbc-date-cell button {
+  @apply text-sm text-gray-900 hover:text-blue-600 focus:outline-none;
+}
+
+.rbc-date-cell.rbc-off-range {
+  @apply text-gray-400;
+}
+
+.rbc-date-cell.rbc-now {
+  @apply font-semibold;
+}
+
+.rbc-today {
+  @apply bg-blue-50;
+}
+
+.rbc-past-day {
+  @apply bg-gray-50;
+}
+
+/* Week/Day Views */
+.rbc-time-view {
+  @apply border-t-0;
+}
+
+.rbc-time-header {
+  @apply border-b;
+}
+
+.rbc-time-content {
+  @apply border-t-0;
+}
+
+.rbc-time-gutter.rbc-time-column {
+  @apply bg-gray-50 border-r;
+}
+
+.rbc-timeslot-group {
+  @apply border-b border-gray-200;
+}
+
+.rbc-time-slot {
+  @apply border-r border-gray-200;
+}
+
+.rbc-non-working-hours {
+  @apply bg-gray-100;
+}
+
+.rbc-current-time-indicator {
+  @apply bg-red-500;
+}
+
+/* Event Styling */
+.rbc-event {
+  @apply rounded-sm text-xs font-medium shadow-sm border-0;
+}
+
+.rbc-event:focus,
+.rbc-event:hover {
+  @apply shadow-md ring-2 ring-white ring-opacity-50;
+}
+
+.rbc-event.rbc-selected {
+  @apply ring-2 ring-blue-500;
+}
+
+.rbc-event-label {
+  @apply text-xs font-medium;
+}
+
+.rbc-event-content {
+  @apply text-xs;
+}
+
+/* Agenda View */
+.rbc-agenda-view {
+  @apply border-t-0;
+}
+
+.rbc-agenda-view table {
+  @apply w-full;
+}
+
+.rbc-agenda-view .rbc-agenda-time-cell {
+  @apply text-right pr-4 text-sm text-gray-600 border-b;
+}
+
+.rbc-agenda-view .rbc-agenda-event-cell {
+  @apply text-sm border-b;
+}
+
+.rbc-agenda-view .rbc-agenda-date-cell {
+  @apply text-sm font-semibold text-gray-900 border-b bg-gray-50;
+}
+
+/* Popup Styling */
+.rbc-overlay {
+  @apply bg-white border rounded-lg shadow-lg z-50;
+}
+
+.rbc-overlay-header {
+  @apply text-sm font-semibold text-gray-900 p-3 border-b bg-gray-50 rounded-t-lg;
+}
+
+.rbc-overlay .rbc-event {
+  @apply m-1 rounded;
+}
+
+/* All Day Events */
+.rbc-allday-cell {
+  @apply bg-gray-50 border-b;
+}
+
+.rbc-row-bg .rbc-day-bg {
+  @apply border-r;
+}
+
+.rbc-row-bg .rbc-day-bg:last-child {
+  @apply border-r-0;
+}
+
+/* Row Content */
+.rbc-row-content {
+  @apply relative;
+}
+
+/* Month Row */
+.rbc-month-row {
+  @apply border-b;
+}
+
+.rbc-month-row:last-child {
+  @apply border-b-0;
+}
+
+/* Date Header */
+.rbc-date-cell a {
+  @apply no-underline text-gray-900;
+}
+
+.rbc-date-cell a:hover {
+  @apply text-blue-600;
+}
+
+/* More Events Link */
+.rbc-show-more {
+  @apply text-xs text-blue-600 hover:text-blue-800 cursor-pointer font-medium;
+}
+
+/* Calendar Grid */
+.rbc-calendar {
+  @apply h-full;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .rbc-toolbar {
+    @apply flex-col gap-2;
+  }
+
+  .rbc-toolbar .rbc-btn-group {
+    @apply flex-wrap justify-center;
+  }
+
+  .rbc-toolbar-label {
+    @apply text-base;
+  }
+
+  .rbc-header {
+    @apply text-xs py-2;
+  }
+
+  .rbc-event {
+    @apply text-xs;
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .calendar-container {
+    @apply bg-gray-900 border-gray-700;
+  }
+
+  .rbc-toolbar {
+    @apply bg-gray-800 border-gray-700;
+  }
+
+  .rbc-toolbar button {
+    @apply bg-gray-700 text-gray-200 border-gray-600 hover:bg-gray-600;
+  }
+
+  .rbc-toolbar button.rbc-active {
+    @apply bg-blue-600 border-blue-600;
+  }
+
+  .rbc-toolbar-label {
+    @apply text-gray-100;
+  }
+
+  .rbc-header {
+    @apply text-gray-200 bg-gray-800 border-gray-700;
+  }
+
+  .rbc-today {
+    @apply bg-blue-900;
+  }
+
+  .rbc-past-day {
+    @apply bg-gray-800;
+  }
+
+  .rbc-time-gutter.rbc-time-column {
+    @apply bg-gray-800 border-gray-700;
+  }
+
+  .rbc-non-working-hours {
+    @apply bg-gray-800;
+  }
+}
