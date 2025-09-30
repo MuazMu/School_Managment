@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
+import { useBranch } from '@/contexts/BranchContext';
 import { cn } from '@/lib/utils';
 import {
   Users,
@@ -47,14 +48,15 @@ interface UpcomingEvent {
   type: 'meeting' | 'event' | 'exam';
 }
 
-const StatCard: React.FC<StatCardProps> = ({
+const StatCard: React.FC<StatCardProps & { branchContext?: string }> = ({
   title,
   value,
   change,
   changeType = 'neutral',
   icon: Icon,
   color,
-  index = 0
+  index = 0,
+  branchContext
 }) => {
   const colorClasses = {
     blue: {
@@ -111,7 +113,14 @@ const StatCard: React.FC<StatCardProps> = ({
 
         <div className="relative flex items-center justify-between">
           <div className="flex-1">
-            <p className="text-sm font-medium text-slate-600 mb-1">{title}</p>
+            <div className="flex items-center justify-between mb-1">
+              <p className="text-sm font-medium text-slate-600">{title}</p>
+              {branchContext && (
+                <span className="text-xs text-slate-500 bg-slate-100 px-2 py-1 rounded-full">
+                  {branchContext}
+                </span>
+              )}
+            </div>
             <p className="text-3xl font-bold text-slate-900 mb-2">{value}</p>
 
             {change && (
@@ -151,14 +160,26 @@ const StatCard: React.FC<StatCardProps> = ({
   );
 };
 
-const ActivityCard: React.FC<{ activities: ActivityItem[] }> = ({ activities }) => {
+const ActivityCard: React.FC<{ activities: ActivityItem[]; branchName?: string; isAllBranches?: boolean }> = ({ activities, branchName, isAllBranches }) => {
   return (
     <div className="relative bg-white/80 backdrop-blur-glass rounded-2xl border border-white/20 shadow-premium p-6">
       <div className="flex items-center justify-between mb-6">
-        <h3 className="text-lg font-semibold text-slate-900 flex items-center">
-          <Bell className="h-5 w-5 text-blue-600 mr-2" />
-          Recent Activities
-        </h3>
+        <div className="flex flex-col">
+          <h3 className="text-lg font-semibold text-slate-900 flex items-center">
+            <Bell className="h-5 w-5 text-blue-600 mr-2" />
+            Recent Activities
+          </h3>
+          {branchName && !isAllBranches && (
+            <span className="text-xs text-slate-500 mt-1 ml-7">
+              {branchName}
+            </span>
+          )}
+          {isAllBranches && (
+            <span className="text-xs text-purple-600 mt-1 ml-7 font-medium">
+              All Branches
+            </span>
+          )}
+        </div>
         <div className="h-2 w-2 bg-green-500 rounded-full animate-pulse"></div>
       </div>
 
@@ -197,14 +218,26 @@ const ActivityCard: React.FC<{ activities: ActivityItem[] }> = ({ activities }) 
   );
 };
 
-const EventsCard: React.FC<{ events: UpcomingEvent[] }> = ({ events }) => {
+const EventsCard: React.FC<{ events: UpcomingEvent[]; branchName?: string; isAllBranches?: boolean }> = ({ events, branchName, isAllBranches }) => {
   return (
     <div className="relative bg-white/80 backdrop-blur-glass rounded-2xl border border-white/20 shadow-premium p-6">
       <div className="flex items-center justify-between mb-6">
-        <h3 className="text-lg font-semibold text-slate-900 flex items-center">
-          <Calendar className="h-5 w-5 text-purple-600 mr-2" />
-          Upcoming Events
-        </h3>
+        <div className="flex flex-col">
+          <h3 className="text-lg font-semibold text-slate-900 flex items-center">
+            <Calendar className="h-5 w-5 text-purple-600 mr-2" />
+            Upcoming Events
+          </h3>
+          {branchName && !isAllBranches && (
+            <span className="text-xs text-slate-500 mt-1 ml-7">
+              {branchName}
+            </span>
+          )}
+          {isAllBranches && (
+            <span className="text-xs text-purple-600 mt-1 ml-7 font-medium">
+              All Branches
+            </span>
+          )}
+        </div>
       </div>
 
       <div className="space-y-4">
@@ -271,104 +304,208 @@ const QuickActionsCard: React.FC = () => {
 
 export const WidgetContainer: React.FC = () => {
   const { user } = useAuth();
+  const { currentBranch, isAllBranchesSelected, branches } = useBranch();
 
-  // Sample data - replace with real data from your API
+  // Branch-specific mock data structure
+  const branchData = {
+    '1': { // Main Campus
+      stats: {
+        students: 1250,
+        teachers: 85,
+        classes: 45,
+        revenue: 58200
+      },
+      changes: {
+        students: '+8.5%',
+        teachers: '+2.1%',
+        classes: '+1.8%',
+        revenue: '+5.2%'
+      },
+      activities: [
+        { id: '1-1', type: 'enrollment', message: 'New student enrolled in Grade 12-A (Main Campus)', time: '5 minutes ago', icon: Users, color: 'blue' as const },
+        { id: '1-2', type: 'payment', message: 'Fee payment received - Main Campus', time: '20 minutes ago', icon: DollarSign, color: 'green' as const },
+        { id: '1-3', type: 'exam', message: 'Physics exam scheduled - Grade 11 Main', time: '1 hour ago', icon: Award, color: 'purple' as const }
+      ],
+      events: [
+        { id: '1-1', title: 'Main Campus Parent Meeting', date: 'Tomorrow', time: '9:00 AM', type: 'meeting' as const },
+        { id: '1-2', title: 'Main Campus Science Fair', date: 'Oct 15, 2024', time: '10:00 AM', type: 'event' as const }
+      ]
+    },
+    '2': { // North Branch
+      stats: {
+        students: 890,
+        teachers: 52,
+        classes: 28,
+        revenue: 32100
+      },
+      changes: {
+        students: '+12.2%',
+        teachers: '+4.8%',
+        classes: '+3.6%',
+        revenue: '+8.1%'
+      },
+      activities: [
+        { id: '2-1', type: 'enrollment', message: 'New student enrolled in Grade 8-B (North Branch)', time: '10 minutes ago', icon: Users, color: 'blue' as const },
+        { id: '2-2', type: 'attendance', message: 'Perfect attendance - North Branch Grade 10', time: '1 hour ago', icon: Clock, color: 'green' as const },
+        { id: '2-3', type: 'exam', message: 'Math quiz completed - North Branch', time: '3 hours ago', icon: Award, color: 'orange' as const }
+      ],
+      events: [
+        { id: '2-1', title: 'North Branch Sports Day', date: 'Oct 12, 2024', time: '8:00 AM', type: 'event' as const },
+        { id: '2-2', title: 'North Branch Mid-terms', date: 'Oct 18, 2024', time: 'All Day', type: 'exam' as const }
+      ]
+    },
+    '3': { // South Branch
+      stats: {
+        students: 707,
+        teachers: 47,
+        classes: 23,
+        revenue: 34200
+      },
+      changes: {
+        students: '+15.8%',
+        teachers: '+1.2%',
+        classes: '+0.9%',
+        revenue: '-1.8%'
+      },
+      activities: [
+        { id: '3-1', type: 'payment', message: 'Monthly fees collected - South Branch', time: '30 minutes ago', icon: DollarSign, color: 'green' as const },
+        { id: '3-2', type: 'enrollment', message: 'Transfer student joined Grade 9-C (South)', time: '2 hours ago', icon: Users, color: 'blue' as const },
+        { id: '3-3', type: 'exam', message: 'Chemistry lab test - South Branch', time: '4 hours ago', icon: Award, color: 'purple' as const }
+      ],
+      events: [
+        { id: '3-1', title: 'South Branch Art Exhibition', date: 'Oct 14, 2024', time: '2:00 PM', type: 'event' as const },
+        { id: '3-2', title: 'South Branch Faculty Meeting', date: 'Oct 16, 2024', time: '4:00 PM', type: 'meeting' as const }
+      ]
+    }
+  };
+
+  // Calculate aggregated data for all branches
+  const aggregatedData = useMemo(() => {
+    const branches = Object.values(branchData);
+    return {
+      stats: {
+        students: branches.reduce((sum, branch) => sum + branch.stats.students, 0),
+        teachers: branches.reduce((sum, branch) => sum + branch.stats.teachers, 0),
+        classes: branches.reduce((sum, branch) => sum + branch.stats.classes, 0),
+        revenue: branches.reduce((sum, branch) => sum + branch.stats.revenue, 0)
+      },
+      activities: branches.flatMap(branch => branch.activities).slice(0, 4) as ActivityItem[],
+      events: branches.flatMap(branch => branch.events).slice(0, 3) as UpcomingEvent[]
+    };
+  }, []);
+
+  // Get current data based on selected branch
+  const getCurrentData = (): {
+    stats: { students: number; teachers: number; classes: number; revenue: number };
+    changes: { students: string; teachers: string; classes: string; revenue: string };
+    activities: ActivityItem[];
+    events: UpcomingEvent[];
+  } => {
+    if (isAllBranchesSelected) {
+      return {
+        ...aggregatedData,
+        changes: {
+          students: '+12.1%',
+          teachers: '+3.0%',
+          classes: '+2.1%',
+          revenue: '+3.8%'
+        }
+      };
+    } else {
+      const branchId = currentBranch?.id;
+      return branchData[branchId as keyof typeof branchData] || branchData['1'];
+    }
+  };
+
+  const currentData = getCurrentData();
+
+  // Stats configuration with dynamic data
   const stats = [
     {
-      title: 'Total Students',
-      value: '2,847',
-      change: '+12.5%',
-      changeType: 'increase' as const,
+      title: isAllBranchesSelected ? 'Total Students' : 'Branch Students',
+      value: currentData.stats.students.toLocaleString(),
+      change: currentData.changes.students,
+      changeType: currentData.changes.students.includes('+') ? 'increase' as const : 'decrease' as const,
       icon: Users,
       color: 'blue' as const,
     },
     {
-      title: 'Active Teachers',
-      value: '184',
-      change: '+3.2%',
-      changeType: 'increase' as const,
+      title: isAllBranchesSelected ? 'Total Teachers' : 'Branch Teachers',
+      value: currentData.stats.teachers.toString(),
+      change: currentData.changes.teachers,
+      changeType: currentData.changes.teachers.includes('+') ? 'increase' as const : 'decrease' as const,
       icon: GraduationCap,
       color: 'green' as const,
     },
     {
-      title: 'Classes Running',
-      value: '96',
-      change: '+2.1%',
-      changeType: 'increase' as const,
+      title: isAllBranchesSelected ? 'Total Classes' : 'Branch Classes',
+      value: currentData.stats.classes.toString(),
+      change: currentData.changes.classes,
+      changeType: currentData.changes.classes.includes('+') ? 'increase' as const : 'decrease' as const,
       icon: BookOpen,
       color: 'purple' as const,
     },
     {
-      title: 'Monthly Revenue',
-      value: '$124,500',
-      change: '-2.3%',
-      changeType: 'decrease' as const,
+      title: isAllBranchesSelected ? 'Total Revenue' : 'Branch Revenue',
+      value: `$${currentData.stats.revenue.toLocaleString()}`,
+      change: currentData.changes.revenue,
+      changeType: currentData.changes.revenue.includes('+') ? 'increase' as const : 'decrease' as const,
       icon: DollarSign,
       color: 'orange' as const,
     },
   ];
 
-  const recentActivities: ActivityItem[] = [
-    {
-      id: '1',
-      type: 'enrollment',
-      message: 'New student enrolled in Grade 10-A',
-      time: '2 minutes ago',
-      icon: Users,
-      color: 'blue',
-    },
-    {
-      id: '2',
-      type: 'payment',
-      message: 'Fee payment received from John Smith',
-      time: '15 minutes ago',
-      icon: DollarSign,
-      color: 'green',
-    },
-    {
-      id: '3',
-      type: 'exam',
-      message: 'Mathematics exam scheduled for Grade 9',
-      time: '1 hour ago',
-      icon: Award,
-      color: 'purple',
-    },
-    {
-      id: '4',
-      type: 'attendance',
-      message: 'Attendance marked for all morning classes',
-      time: '2 hours ago',
-      icon: Clock,
-      color: 'orange',
-    },
-  ];
+  const recentActivities: ActivityItem[] = currentData.activities;
 
-  const upcomingEvents: UpcomingEvent[] = [
-    {
-      id: '1',
-      title: 'Parent-Teacher Meeting',
-      date: 'Tomorrow',
-      time: '9:00 AM',
-      type: 'meeting',
-    },
-    {
-      id: '2',
-      title: 'Science Exhibition',
-      date: 'Oct 15, 2024',
-      time: '10:00 AM',
-      type: 'event',
-    },
-    {
-      id: '3',
-      title: 'Mid-term Examinations',
-      date: 'Oct 20, 2024',
-      time: 'All Day',
-      type: 'exam',
-    },
-  ];
+  const upcomingEvents: UpcomingEvent[] = currentData.events;
 
   return (
     <div className="space-y-8">
+      {/* Branch Status Banner */}
+      <div className="animate-fade-in-up">
+        <div className={`relative overflow-hidden rounded-2xl border backdrop-blur-glass p-6 ${
+          isAllBranchesSelected
+            ? 'bg-gradient-to-r from-purple-50/80 to-indigo-50/80 border-purple-200/60'
+            : 'bg-gradient-to-r from-blue-50/80 to-cyan-50/80 border-blue-200/60'
+        }`}>
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-4">
+              <div className={`p-3 rounded-xl ${
+                isAllBranchesSelected
+                  ? 'bg-gradient-to-r from-purple-500 to-indigo-500'
+                  : 'bg-gradient-to-r from-blue-500 to-cyan-500'
+              }`}>
+                <BarChart3 className="h-6 w-6 text-white" />
+              </div>
+              <div>
+                <h2 className="text-xl font-bold text-slate-900">
+                  {isAllBranchesSelected ? 'Consolidated Dashboard' : `${currentBranch?.name} Dashboard`}
+                </h2>
+                <p className="text-sm text-slate-600">
+                  {isAllBranchesSelected
+                    ? `Viewing combined data from all ${branches.filter(b => b.id !== 'all').length} branches`
+                    : `Branch-specific metrics and activities for ${currentBranch?.location}`
+                  }
+                </p>
+              </div>
+            </div>
+            <div className="text-right">
+              <p className="text-xs text-slate-500 mb-1">Last Updated</p>
+              <p className="text-sm font-medium text-slate-700">Just now</p>
+            </div>
+          </div>
+
+          {/* Animated background pattern */}
+          <div className="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 opacity-10">
+            <div className={`w-full h-full rounded-full ${
+              isAllBranchesSelected
+                ? 'bg-gradient-to-br from-purple-400 to-indigo-400'
+                : 'bg-gradient-to-br from-blue-400 to-cyan-400'
+            } animate-pulse`}></div>
+          </div>
+        </div>
+      </div>
+
       {/* Stats Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {stats.map((stat, index) => (
@@ -376,14 +513,23 @@ export const WidgetContainer: React.FC = () => {
             key={stat.title}
             {...stat}
             index={index}
+            branchContext={isAllBranchesSelected ? 'All Branches' : currentBranch?.name}
           />
         ))}
       </div>
 
       {/* Secondary Content Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <ActivityCard activities={recentActivities} />
-        <EventsCard events={upcomingEvents} />
+        <ActivityCard
+          activities={recentActivities}
+          branchName={currentBranch?.name}
+          isAllBranches={isAllBranchesSelected}
+        />
+        <EventsCard
+          events={upcomingEvents}
+          branchName={currentBranch?.name}
+          isAllBranches={isAllBranchesSelected}
+        />
       </div>
 
       {/* Quick Actions */}

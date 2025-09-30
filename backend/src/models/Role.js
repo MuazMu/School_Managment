@@ -118,6 +118,22 @@ const roleSchema = new mongoose.Schema({
     default: Date.now
   },
 
+  // Invitation System (for all roles except super admin)
+  invitationLink: {
+    type: String,
+    unique: true,
+    sparse: true
+  },
+  invitationExpiry: Date,
+  invitationUsageCount: {
+    type: Number,
+    default: 0
+  },
+  maxInvitationUsage: {
+    type: Number,
+    default: 1 // One-time use by default
+  },
+
   // System Properties
   isDefault: {
     type: Boolean,
@@ -228,6 +244,39 @@ const roleSchema = new mongoose.Schema({
 });
 
 // Instance Methods
+roleSchema.methods.generateInvitationLink = function() {
+  const uuid = require('uuid');
+  this.invitationLink = uuid.v4();
+  this.invitationExpiry = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000); // 7 days expiry
+  this.invitationUsageCount = 0;
+  return this.invitationLink;
+};
+
+roleSchema.methods.validateInvitationLink = function(link) {
+  if (!this.invitationLink || this.invitationLink !== link) {
+    return { valid: false, reason: 'Invalid invitation link' };
+  }
+
+  if (this.invitationExpiry && new Date() > this.invitationExpiry) {
+    return { valid: false, reason: 'Invitation link has expired' };
+  }
+
+  if (this.maxInvitationUsage && this.invitationUsageCount >= this.maxInvitationUsage) {
+    return { valid: false, reason: 'Invitation link has reached maximum usage' };
+  }
+
+  return { valid: true };
+};
+
+roleSchema.methods.useInvitationLink = async function() {
+  this.invitationUsageCount += 1;
+  if (this.invitationUsageCount >= this.maxInvitationUsage) {
+    this.invitationLink = null; // Invalidate link after max usage
+    this.invitationExpiry = null;
+  }
+  await this.save();
+};
+
 roleSchema.methods.hasPermission = function(permissionName, action = null, context = {}) {
   const permission = this.permissions.find(p =>
     p.permission.name === permissionName && p.granted

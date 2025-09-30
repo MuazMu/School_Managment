@@ -59,7 +59,8 @@
       "Bash(npx eslint:*)",
       "Bash(PORT=5000 node src/simple-server.js)",
       "Bash(del demo-accounts.js)",
-      "Bash(del \"C:\\Users\\muwi1\\OneDrive\\Desktop\\Spring_of_knowledge\\backend\\cleanup-db.js\")"
+      "Bash(del \"C:\\Users\\muwi1\\OneDrive\\Desktop\\Spring_of_knowledge\\backend\\cleanup-db.js\")",
+      "Bash(nc localhost 3000)"
     ],
     "deny": [],
     "ask": []

@@ -4,6 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider, useAuth } from "./contexts/AuthContext";
+import { SocketProvider } from "./contexts/SocketContext";
 import { BranchProvider } from "./contexts/BranchContext";
 import { ErrorProvider } from "./contexts/ErrorContext";
 import { NotificationProvider } from "./contexts/NotificationContext";
@@ -34,6 +35,7 @@ import PaymentsPage from "./pages/PaymentsPage";
 import ReportsPage from "./pages/ReportsPage";
 import NotFound from "./pages/NotFound";
 import { RoleManagement } from "./components/rbac/RoleManagement";
+import ProfileManagement from "./components/profile/ProfileManagement";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -94,10 +96,11 @@ function ErrorInitializer() {
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <AuthProvider>
-      <PermissionProvider>
-        <ErrorProvider>
-          <BranchProvider>
-            <NotificationProvider>
+      <SocketProvider>
+        <PermissionProvider>
+          <ErrorProvider>
+            <BranchProvider>
+              <NotificationProvider>
               <ErrorInitializer />
               <TooltipProvider>
               <Toaster />
@@ -371,6 +374,17 @@ const App = () => (
                     }
                   />
 
+                  {/* Profile Management */}
+                  <Route
+                    path="/profile"
+                    element={
+                      <ProtectedRoute>
+                        <DashboardLayout>
+                          <ProfileManagement />
+                        </DashboardLayout>
+                      </ProtectedRoute>
+                    }
+                  />
 
                   {/* 404 Page */}
                   <Route path="*" element={<NotFound />} />
@@ -378,9 +392,10 @@ const App = () => (
               </BrowserRouter>
             </TooltipProvider>
           </NotificationProvider>
-        </BranchProvider>
-      </ErrorProvider>
-    </PermissionProvider>
+          </BranchProvider>
+        </ErrorProvider>
+      </PermissionProvider>
+      </SocketProvider>
     </AuthProvider>
   </QueryClientProvider>
 );

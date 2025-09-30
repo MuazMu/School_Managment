@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const mongoose = require('mongoose');
+const http = require('http');
 require('dotenv').config();
 
 // Global error handlers
@@ -14,7 +15,12 @@ process.on('unhandledRejection', (reason, promise) => {
 });
 
 const app = express();
+const server = http.createServer(app);
 const PORT = process.env.PORT || 5000;
+
+// Initialize WebSocket server
+const socketServer = require('./websocket/socketServer');
+socketServer.initialize(server);
 
 // Middleware
 app.use(cors({
@@ -226,6 +232,24 @@ try {
   console.error('⚠️ System administration routes not available:', error.message);
 }
 
+// Import comprehensive admin system routes
+try {
+  const adminSystemRoutes = require('./routes/admin-system');
+  app.use('/api/admin', adminSystemRoutes);
+  console.log('✅ Admin system routes loaded');
+} catch (error) {
+  console.error('⚠️ Admin system routes not available:', error.message);
+}
+
+// Import profile management routes
+try {
+  const profileRoutes = require('./routes/profile');
+  app.use('/api/profile', profileRoutes);
+  console.log('✅ Profile management routes loaded');
+} catch (error) {
+  console.error('⚠️ Profile management routes not available:', error.message);
+}
+
 // Import role management routes
 try {
   const roleRoutes = require('./routes/roles');
@@ -258,13 +282,14 @@ module.exports = app;
 
 // Only start server if not in test mode
 if (process.env.NODE_ENV !== 'test') {
-  // Start server (updated for new port)
+  // Start server with WebSocket support
   console.log('🔄 Starting server...');
   try {
-    app.listen(PORT, () => {
+    server.listen(PORT, () => {
       console.log(`🚀 Backend server is running on port ${PORT}`);
       console.log(`📊 Health check: http://localhost:${PORT}/api/health`);
       console.log(`🔗 Frontend URL: ${process.env.FRONTEND_URL || 'http://localhost:3000'}`);
+      console.log(`🔌 WebSocket server is ready for real-time connections`);
     });
   } catch (error) {
     console.error('❌ Failed to start server:', error);
@@ -292,4 +317,4 @@ process.on('SIGINT', async () => {
     console.error('Error during graceful shutdown:', error);
     process.exit(1);
   }
-});
+});// restart

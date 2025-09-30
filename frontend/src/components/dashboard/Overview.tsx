@@ -7,7 +7,7 @@ import { Sparkles, TrendingUp, Users, Zap, Sun, Moon, Star } from 'lucide-react'
 
 export const Overview = () => {
   const { user } = useAuth();
-  const { currentBranch, branches } = useBranch();
+  const { currentBranch, branches, isAllBranchesSelected } = useBranch();
   const [currentTime, setCurrentTime] = useState(new Date());
 
   // Update time every minute for dynamic feel
@@ -121,12 +121,20 @@ export const Overview = () => {
                   {currentBranch && (
                     <div className="group inline-flex items-center gap-3 px-6 py-3 rounded-full bg-gradient-to-r from-blue-50/80 to-indigo-50/80 backdrop-blur-glass border border-blue-200/60 shadow-premium hover:shadow-glow-blue hover:scale-105 transition-all duration-normal">
                       <div className="relative">
-                        <div className="h-3 w-3 bg-blue-500 rounded-full animate-pulse-glow"></div>
-                        <div className="absolute inset-0 h-3 w-3 bg-blue-400 rounded-full animate-ping"></div>
+                        <div className={`h-3 w-3 rounded-full animate-pulse-glow ${isAllBranchesSelected ? 'bg-gradient-to-r from-blue-500 to-purple-500' : 'bg-blue-500'}`}></div>
+                        <div className={`absolute inset-0 h-3 w-3 rounded-full animate-ping ${isAllBranchesSelected ? 'bg-purple-400' : 'bg-blue-400'}`}></div>
                       </div>
-                      <span className="text-sm font-semibold text-blue-700">
-                        Currently viewing: {currentBranch?.name || 'Main Campus'}
+                      <span className={`text-sm font-semibold ${isAllBranchesSelected ? 'text-purple-700' : 'text-blue-700'}`}>
+                        {isAllBranchesSelected
+                          ? `Viewing All Branches (${branches.filter(b => b.id !== 'all').length} locations)`
+                          : `Currently viewing: ${currentBranch?.name || 'Main Campus'}`
+                        }
                       </span>
+                      {currentBranch?.location && !isAllBranchesSelected && (
+                        <span className="text-xs text-blue-600 bg-blue-100/50 px-2 py-1 rounded-full">
+                          {currentBranch.location}
+                        </span>
+                      )}
                     </div>
                   )}
                 </div>

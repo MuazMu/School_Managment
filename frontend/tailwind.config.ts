@@ -27,7 +27,17 @@ export default {
 				foreground: 'hsl(var(--foreground))',
 				primary: {
 					DEFAULT: 'hsl(var(--primary))',
-					foreground: 'hsl(var(--primary-foreground))'
+					foreground: 'hsl(var(--primary-foreground))',
+					50: 'hsl(var(--primary-50))',
+					100: 'hsl(var(--primary-100))',
+					200: 'hsl(var(--primary-200))',
+					300: 'hsl(var(--primary-300))',
+					400: 'hsl(var(--primary-400))',
+					500: 'hsl(var(--primary-500))',
+					600: 'hsl(var(--primary-600))',
+					700: 'hsl(var(--primary-700))',
+					800: 'hsl(var(--primary-800))',
+					900: 'hsl(var(--primary-900))'
 				},
 				secondary: {
 					DEFAULT: 'hsl(var(--secondary))',
@@ -43,7 +53,14 @@ export default {
 				},
 				accent: {
 					DEFAULT: 'hsl(var(--accent))',
-					foreground: 'hsl(var(--accent-foreground))'
+					foreground: 'hsl(var(--accent-foreground))',
+					50: 'hsl(var(--accent-50))',
+					100: 'hsl(var(--accent-100))',
+					200: 'hsl(var(--accent-200))',
+					300: 'hsl(var(--accent-300))',
+					400: 'hsl(var(--accent-400))',
+					500: 'hsl(var(--accent-500))',
+					600: 'hsl(var(--accent-600))'
 				},
 				popover: {
 					DEFAULT: 'hsl(var(--popover))',
@@ -67,7 +84,14 @@ export default {
 				education: {
 					primary: 'hsl(var(--education-primary))',
 					secondary: 'hsl(var(--education-secondary))',
-					accent: 'hsl(var(--education-accent))'
+					accent: 'hsl(var(--education-accent))',
+					50: 'hsl(var(--education-50))',
+					100: 'hsl(var(--education-100))',
+					200: 'hsl(var(--education-200))',
+					300: 'hsl(var(--education-300))',
+					400: 'hsl(var(--education-400))',
+					500: 'hsl(var(--education-500))',
+					600: 'hsl(var(--education-600))'
 				},
 				// Status Colors
 				success: {

@@ -19,7 +19,7 @@ export function LandingPage() {
               <div className="w-10 h-10 bg-gradient-to-br from-primary-500 via-education-500 to-accent-500 rounded-xl flex items-center justify-center shadow-lg shadow-primary-500/25 animate-glow">
                 <GraduationCap className="h-6 w-6 text-white" />
               </div>
-              <span className="text-xl font-bold bg-gradient-to-r from-gray-900 to-primary-800 bg-clip-text text-transparent">
+              <span className="text-xl font-bold text-gray-900">
                 EduManage
               </span>
             </div>
@@ -31,12 +31,12 @@ export function LandingPage() {
               <a href="#about" className="text-gray-600 hover:text-primary-600 transition-colors duration-200 font-medium px-3 py-2 rounded-lg hover:bg-primary-50/50">About</a>
               <a to="#contact" className="text-gray-600 hover:text-primary-600 transition-colors duration-200 font-medium px-3 py-2 rounded-lg hover:bg-primary-50/50">Contact</a>
               <Link to="/auth/login">
-                <Button variant="ghost" className="text-primary-600 hover:text-primary-700 font-semibold px-4 py-2 rounded-lg hover:bg-primary-50/50 transition-all duration-200">
+                <Button variant="ghost" className="text-blue-600 hover:text-blue-700 font-semibold px-4 py-2 rounded-lg hover:bg-blue-50 border border-blue-200 hover:border-blue-300 transition-all duration-200">
                   Sign In
                 </Button>
               </Link>
               <Link to="/auth/register">
-                <Button className="bg-gradient-to-r from-primary-600 via-education-500 to-accent-500 text-white px-6 py-2 rounded-xl hover:shadow-vibrant transition-all duration-200 font-semibold animate-glow">
+                <Button className="bg-gradient-to-r from-blue-600 via-blue-500 to-indigo-500 text-white px-6 py-2 rounded-xl hover:shadow-lg hover:shadow-blue-200 transition-all duration-200 font-semibold">
                   Get Started
                 </Button>
               </Link>
@@ -63,10 +63,10 @@ export function LandingPage() {
             <a to="#contact" className="block text-gray-600 hover:text-primary-600 font-medium">Contact</a>
             <div className="pt-4 space-y-2">
               <Link to="/auth/login" className="block">
-                <Button variant="ghost" className="w-full justify-start">Sign In</Button>
+                <Button variant="ghost" className="w-full justify-start text-blue-600 border border-blue-200">Sign In</Button>
               </Link>
               <Link to="/auth/register" className="block">
-                <Button className="w-full bg-gradient-to-r from-primary-600 via-education-500 to-accent-500">Get Started</Button>
+                <Button className="w-full bg-gradient-to-r from-blue-600 via-blue-500 to-indigo-500 text-white">Get Started</Button>
               </Link>
             </div>
           </div>
@@ -74,7 +74,7 @@ export function LandingPage() {
       </nav>
 
       {/* Hero Section */}
-      <section className="pt-24 pb-20 bg-gradient-to-br from-slate-50 via-blue-50/30 to-indigo-50/20 relative overflow-hidden min-h-screen flex items-center">
+      <section className="pt-24 pb-20 bg-gradient-to-br from-slate-50 via-blue-50/30 to-indigo-50/20 relative overflow-hidden min-h-screen flex items-center" style={{width: '100vw', marginLeft: 'calc(-50vw + 50%)'}}>
         {/* Enhanced Background Elements */}
         <div className="absolute inset-0 overflow-hidden">
           {/* Floating Glass Orbs */}
@@ -99,9 +99,9 @@ export function LandingPage() {
           <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-white/5 backdrop-blur-[1px]"></div>
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="w-full px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Premium Glass Hero Card */}
-          <div className="relative bg-white/80 backdrop-blur-glass rounded-3xl border border-white/20 shadow-premium p-12 mb-16 animate-fade-in-up">
+          <div className="relative bg-white/80 backdrop-blur-glass rounded-3xl border border-white/20 shadow-premium p-8 sm:p-12 mb-16 animate-fade-in-up max-w-7xl mx-auto">
             <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-education-primary/5 rounded-3xl"></div>
             <div className="text-center relative z-10">
               <div className="inline-flex items-center px-6 py-3 rounded-full bg-gradient-to-r from-education-primary/10 to-education-accent/10 backdrop-blur-sm border border-white/20 mb-8 animate-fade-in">
@@ -372,26 +372,26 @@ export function LandingPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="bg-gradient-to-r from-primary-600 via-education-500 to-accent-500 relative overflow-hidden">
+      <section className="py-20 bg-gradient-to-r from-blue-600 via-blue-500 to-indigo-500 relative overflow-hidden">
         {/* Background Elements */}
         <div className="absolute inset-0">
-          <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-primary-600/90 via-education-500/90 to-accent-500/90"></div>
+          <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-blue-600/90 via-blue-500/90 to-indigo-500/90"></div>
           <div className="absolute -top-24 -right-24 w-48 h-48 bg-white/10 rounded-full blur-3xl"></div>
           <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-white/5 rounded-full blur-3xl"></div>
         </div>
 
-        <div className="relative max-w-4xl mx-auto text-center py-20 px-4 sm:py-24 sm:px-6 lg:px-8">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6">
+        <div className="relative max-w-5xl mx-auto text-center py-12 px-4 sm:py-16 sm:px-6 lg:px-8">
+          <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-4">
             Ready to Transform Your School?
             <span className="block mt-2">Start Your Journey Today</span>
           </h2>
-          <p className="text-xl md:text-2xl text-white/90 mb-10 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-lg md:text-xl text-white/90 mb-8 max-w-3xl mx-auto leading-relaxed">
             Join thousands of educational institutions already using <span className="font-semibold">EduManage</span> to streamline operations and improve student outcomes.
           </p>
 
           <div className="flex flex-col sm:flex-row justify-center gap-6 mb-8">
             <Link to="/auth/register">
-              <Button className="bg-white text-primary-700 hover:bg-gray-100 px-10 py-4 rounded-xl text-lg font-semibold shadow-xl hover:shadow-2xl transition-all duration-300 flex items-center justify-center space-x-2">
+              <Button className="bg-white text-blue-700 hover:bg-gray-100 px-10 py-4 rounded-xl text-lg font-semibold shadow-xl hover:shadow-2xl transition-all duration-300 flex items-center justify-center space-x-2">
                 <span>Start Free Trial</span>
                 <ArrowRight className="h-5 w-5" />
               </Button>
@@ -399,7 +399,7 @@ export function LandingPage() {
             <Link to="#contact">
               <Button
                 variant="outline"
-                className="border-2 border-white/80 text-white hover:bg-white hover:text-primary-700 px-10 py-4 rounded-xl text-lg font-semibold backdrop-blur-sm transition-all duration-300"
+                className="border-2 border-white/80 text-white hover:bg-white hover:text-blue-700 px-10 py-4 rounded-xl text-lg font-semibold backdrop-blur-sm transition-all duration-300"
               >
                 Schedule Demo
               </Button>

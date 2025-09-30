@@ -52,6 +52,46 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
           // You would normally validate the token with the backend here
           // and get fresh user data. For now, we'll rely on the login flow
           // to set proper user data.
+        } else {
+          // For demo purposes, create a mock admin user if no token exists
+          const mockAdminUser: User = {
+            id: 'demo-admin-1',
+            email: 'admin@demo.com',
+            name: 'Demo Administrator',
+            role: 'superadmin',
+            organizationId: 'demo-org-1',
+            branchId: 'demo-branch-1',
+            branchIds: ['demo-branch-1']
+          };
+
+          const mockOrganization: Organization = {
+            id: 'demo-org-1',
+            name: 'Demo School',
+            slug: 'demo-school',
+            logo: null,
+            address: '123 Demo Street, Demo City',
+            phone: '+1-555-DEMO',
+            email: 'contact@demo.school',
+            website: 'https://demo.school',
+            description: 'A demonstration school for testing',
+            isActive: true,
+            settings: {
+              theme: 'default',
+              language: 'en',
+              timezone: 'UTC',
+              academicYear: {
+                start: '2024-09-01',
+                end: '2025-06-30'
+              }
+            }
+          };
+
+          setUser(mockAdminUser);
+          setOrganization(mockOrganization);
+
+          // Store mock data
+          localStorage.setItem('auth_token', 'demo-token-admin');
+          localStorage.setItem('organization', JSON.stringify(mockOrganization));
         }
       } catch (error) {
         console.error('Auth check failed:', error);
